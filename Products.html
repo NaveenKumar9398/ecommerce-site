@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navBUY - Electronic Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">🚚navBUY</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Products.html" class="active">Products</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    Cart <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+            <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="products-page">
+        <div class="container">
+            <h1 class="page-title">All Products</h1>
+            <div class="products-grid" id="productsGrid">
+              
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🚚navBUY</h3>
+                    <p>Your one-stop shop for amazing products at unbeatable prices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="Products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: NaveenKumar@navBUY.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                    <a href="contact.html" class="btn btn-outline btn-small">Get in Touch</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 navBUY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+    
+        const products = [
+        { id: 1, name: 'Premium Wireless Headphones', price: 199.99, image: 'headphones.webp' },
+         { id: 2, name: 'Smart Watch', price: 149.99, image: 'watchimg.webp' },
+        { id: 3, name: 'Wireless Speaker', price: 79.99, image: 'speakerimg.webp' },
+    { id: 4, name: 'Laptop Stand', price: 39.99, image: 'laptopsd.jpg' },
+       { id: 5, name: 'USB-C Cable', price: 19.99, image: 'cable.jpg' },
+        { id: 6, name: 'Phone Case', price: 24.99, image: 'mobile case.jpg' },
+         { id: 7, name: 'Wireless Mouse', price: 29.99, image: 'mouse.jpg' },
+         { id: 8, name: 'Mechanical Keyboard', price: 89.99, image: 'keyboard.jpg' },
+          { id: 9, name: 'Monitor Stand', price: 49.99, image: 'MonitorStand.jpg' },
+        { id: 10, name: 'Webcam HD', price: 59.99, image: 'webcam.jpg' },
+          { id: 11, name: 'Tablet Stand', price: 34.99, image: 'tabletstand.jpg' },
+          { id: 12, name: 'Power Bank', price: 44.99, image: 'powerbank.jpg' }
+        ];
+
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <a href="Product-details.html?id=${product.id}">
+                  <img src="${product.image}" alt="${product.name}">
+                </a>
+          <h4>${product.name}</h4>
+     <p class="price">$${product.price.toFixed(2)}</p>
+                   <button class="btn btn-small" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image}')">
+                      Add to Cart
+                    </button>
+            </div>
+       `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+     displayProducts();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

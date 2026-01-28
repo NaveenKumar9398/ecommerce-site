@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navBUY - Product Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">🚚navBUY</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="cart.html" class="cart-link">
+                    Cart <span class="cart-count" id="cartCount">0</span>
+                </a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Page -->
+    <section class="product-detail-page">
+        <div class="container">
+            <div class="product-detail" id="productDetail">
+                <!-- Product details will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Similar Products Section -->
+    <section class="similar-products-section">
+        <div class="container">
+            <h2 class="section-title">Similar Products</h2>
+            <div class="similar-products-grid" id="similarProducts">
+                <!-- Similar products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>navBUY</h3>
+                    <p>Your one-stop shop for amazing products at unbeatable prices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="Products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: NaveenKumar@navBUY.com</p>
+                    <p>Phone: +91 9398199756</p>
+                    <a href="contact.html" class="btn btn-outline btn-small">Get in Touch</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 navBUY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // All products data array (needed for similar products)
+        const allProducts = [
+            { id: 1, name: 'Premium Wireless Headphones', price: 199.99, image: 'headphones.webp', description: 'Experience premium sound quality with our top-rated wireless headphones. Featuring active noise cancellation, 30-hour battery life, superior comfort, and crystal-clear audio for music, calls, and entertainment.', category: 'audio', rating: 4.5, reviews: 324, stock: 'In Stock', features: ['Active Noise Cancellation', '30-Hour Battery', 'Bluetooth 5.0', 'Quick Charge', 'Premium Build'], specifications: { 'Battery Life': '30 hours', 'Connectivity': 'Bluetooth 5.0', 'Weight': '250g', 'Color': 'Black/Silver' } },
+            { id: 2, name: 'Smart Watch', price: 149.99, image: 'apple.webp', description: 'Stay connected with our feature-rich smartwatch. Track your fitness, receive notifications, monitor your health, and more. Water-resistant design with a long-lasting battery.', category: 'wearable', rating: 4.7, reviews: 512, stock: 'In Stock', features: ['Fitness Tracking', 'Water Resistant', 'Heart Rate Monitor', 'Sleep Tracking', 'Smart Notifications'], specifications: { 'Display': '1.4" AMOLED', 'Battery': '5 days', 'Water Rating': '5 ATM', 'Compatibility': 'iOS & Android' } },
+            { id: 3, name: 'Wireless Speaker', price: 79.99, image: 'speaker.webp', description: 'Powerful wireless speaker with 360-degree sound. Perfect for parties, outdoor activities, or home use. Bluetooth connectivity with 12-hour battery life.', category: 'audio', rating: 4.3, reviews: 287, stock: 'In Stock', features: ['360° Sound', '12-Hour Battery', 'Waterproof IPX7', 'Bluetooth 5.0', 'Portable Design'], specifications: { 'Power': '20W', 'Battery': '12 hours', 'Waterproof': 'IPX7', 'Weight': '680g' } },
+            { id: 4, name: 'Laptop Stand', price: 39.99, image: 'laptopstand.webp', description: 'Ergonomic laptop stand that improves your posture and workspace. Adjustable height, sturdy aluminum construction, and portable design.', category: 'accessories', rating: 4.6, reviews: 156, stock: 'In Stock', features: ['Adjustable Height', 'Aluminum Build', 'Portable', 'Ergonomic Design', 'Ventilation'], specifications: { 'Material': 'Aluminum', 'Weight Capacity': '10kg', 'Height Range': '6-10 inches', 'Color': 'Silver' } },
+            { id: 5, name: 'USB-C Cable', price: 19.99, image: 'usbcable.jpg', description: 'High-speed USB-C cable for fast charging and data transfer. Durable braided design, 6 feet length, compatible with all USB-C devices.', category: 'accessories', rating: 4.4, reviews: 892, stock: 'In Stock', features: ['Fast Charging', 'Data Transfer', 'Braided Design', '6ft Length', 'Universal Compatibility'], specifications: { 'Length': '6 feet', 'Speed': '480 Mbps', 'Power': '100W', 'Material': 'Braided Nylon' } },
+            { id: 6, name: 'Phone Case', price: 24.99, image: 'backcover.jpg', description: 'Protective phone case with shock absorption. Slim design, clear or colored options, raised edges for screen protection.', category: 'accessories', rating: 4.2, reviews: 445, stock: 'In Stock', features: ['Shock Absorption', 'Slim Design', 'Raised Edges', 'Clear/Colored', 'Wireless Charging Compatible'], specifications: { 'Material': 'TPU', 'Drop Protection': '6 feet', 'Compatibility': 'Universal', 'Colors': 'Multiple' } },
+            { id: 7, name: 'Wireless Mouse', price: 29.99, image: 'mouseimg.jpg', description: 'A wireless mouse is a convenient cable-free input device that allows smooth and precise control of your computer cursor. It connects via Bluetooth or a USB receiver, offering flexibility, portability, and a clutter-free workspace', category: 'accessories', rating: 4.5, reviews: 623, stock: 'In Stock', features: ['Wireless Connectivity', 'Ergonomic Design', 'Long Battery', 'Precision Tracking', 'Multi-Device'], specifications: { 'DPI': '1600', 'Battery': '12 months', 'Connectivity': 'Bluetooth/USB', 'Weight': '85g' } },
+            { id: 8, name: 'Mechanical Keyboard', price: 89.99, image: 'keyimg.webp', description: 'A mechanical keyboard provides tactile and responsive keystrokes, ideal for typing or gaming. Its durable switches ensure precision and long-lasting performance.', category: 'accessories', rating: 4.8, reviews: 389, stock: 'In Stock', features: ['RGB Lighting', 'Mechanical Switches', 'Durable Build', 'Gaming Ready', 'Customizable'], specifications: { 'Switches': 'Mechanical', 'Backlight': 'RGB', 'Layout': 'Full Size', 'Material': 'Aluminum' } },
+            { id: 9, name: 'Monitor Stand', price: 49.99, image: 'MStand.webp', description: 'A laptop stand elevates your device to a comfortable viewing angle, promoting better posture and reducing neck strain. It also improves airflow to keep your laptop cool.', category: 'accessories', rating: 4.4, reviews: 234, stock: 'In Stock', features: ['Adjustable Height', 'Cable Management', 'Space Saving', 'Sturdy Build', 'Universal Fit'], specifications: { 'Weight Capacity': '15kg', 'Height': 'Adjustable', 'Material': 'Steel', 'Color': 'Black' } },
+            { id: 10, name: 'Webcam HD', price: 59.99, image: 'camera.webp', description: 'A webcam captures high-quality video for meetings, streaming, or online classes. It ensures clear visuals and smooth video communication.', category: 'accessories', rating: 4.6, reviews: 567, stock: 'In Stock', features: ['HD Quality', 'Auto Focus', 'Noise Cancellation', 'Privacy Shutter', 'Plug & Play'], specifications: { 'Resolution': '1080p', 'Frame Rate': '30fps', 'Microphone': 'Built-in', 'Compatibility': 'USB-A' } },
+            { id: 11, name: 'Tablet Stand', price: 34.99, image: 'stand.jpg', description: 'A tablet stand holds your device securely at an ergonomic angle for watching videos, reading, or video calls. It enhances convenience and reduces hand fatigue.', category: 'accessories', rating: 4.3, reviews: 178, stock: 'In Stock', features: ['Adjustable Angle', 'Secure Grip', 'Universal Fit', 'Portable', 'Stable Base'], specifications: { 'Angle Range': '0-90°', 'Compatibility': 'All Tablets', 'Material': 'Aluminum', 'Weight': '200g' } },
+            { id: 12, name: 'Power Bank', price: 44.99, image: 'power.jpg', description: 'A power bank is a portable battery that keeps your devices charged on the go. It\'s essential for travel, work, or emergencies when access to power is limited.', category: 'accessories', rating: 4.7, reviews: 756, stock: 'In Stock', features: ['High Capacity', 'Fast Charging', 'Multiple Ports', 'LED Indicator', 'Compact Design'], specifications: { 'Capacity': '20000mAh', 'Output': '18W', 'Ports': '3 USB', 'Weight': '350g' } }
+        ];
+
+        // Product data object for detail page (convert array to object)
+        const products = {};
+        allProducts.forEach(product => {
+            products[product.id] = product;
+        });
+
+        // Load product details
+        function loadProductDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id')) || 1;
+            const product = products[productId] || products[1];
+
+            const detailContainer = document.getElementById('productDetail');
+            
+            // Generate star rating HTML
+            const rating = product.rating || 4.5;
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let starsHTML = '';
+            for (let i = 0; i < fullStars; i++) {
+                starsHTML += '<span class="star filled">★</span>';
+            }
+            if (hasHalfStar) {
+                starsHTML += '<span class="star half">★</span>';
+            }
+            for (let i = fullStars + (hasHalfStar ? 1 : 0); i < 5; i++) {
+                starsHTML += '<span class="star">★</span>';
+            }
+
+            // Generate features HTML
+            const featuresHTML = (product.features || []).map(feature => 
+                `<li><span class="feature-icon">✓</span> ${feature}</li>`
+            ).join('');
+
+            // Generate specifications HTML
+            const specsHTML = product.specifications ? 
+                Object.entries(product.specifications).map(([key, value]) => 
+                    `<div class="spec-row"><span class="spec-label">${key}:</span><span class="spec-value">${value}</span></div>`
+                ).join('') : '';
+
+            detailContainer.innerHTML = `
+                <div class="product-detail-image">
+                    <img src="${product.image}" alt="${product.name}">
+                    ${product.stock === 'In Stock' ? '<span class="stock-badge in-stock">In Stock</span>' : '<span class="stock-badge out-stock">Out of Stock</span>'}
+                </div>
+                <div class="product-detail-info">
+                    <h1>${product.name}</h1>
+                    <div class="product-rating">
+                        <div class="stars">${starsHTML}</div>
+                        <span class="rating-value">${rating}</span>
+                        <span class="reviews-count">(${product.reviews || 0} reviews)</span>
+                    </div>
+                    <p class="product-detail-price">$${product.price.toFixed(2)}</p>
+                    <p class="product-detail-description">${product.description}</p>
+                    
+                    <div class="product-features">
+                        <h3>Key Features</h3>
+                        <ul class="features-list">
+                            ${featuresHTML}
+                        </ul>
+                    </div>
+
+                    <div class="product-specifications">
+                        <h3>Specifications</h3>
+                        <div class="specs-container">
+                            ${specsHTML}
+                        </div>
+                    </div>
+
+                    <div class="shipping-info">
+                        <p><strong> Free Shipping</strong> on orders over $50</p>
+                        <p><strong> Easy Returns</strong> within 30 days</p>
+                        <p><strong> Secure Payment</strong> guaranteed</p>
+                    </div>
+
+                    <div class="product-detail-actions">
+                        <button class="btn btn-primary" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image}')">
+                            Add to Cart
+                        </button>
+                        <a href="Products.html" class="btn btn-outline">Back to Products</a>
+                    </div>
+                </div>
+            `;
+
+            // Load similar products
+            loadSimilarProducts(productId, product.category);
+        }
+
+        // Load similar products
+        function loadSimilarProducts(currentProductId, category) {
+            console.log('Loading similar products for ID:', currentProductId, 'Category:', category);
+            
+            // Get similar products (same category first)
+            let similarProducts = [];
+            if (category) {
+                similarProducts = allProducts.filter(p => 
+                    p.id !== currentProductId && p.category === category
+                );
+            }
+
+            // If not enough similar products in same category, add random ones
+            if (similarProducts.length < 4) {
+                const remainingNeeded = 6 - similarProducts.length;
+                const randomProducts = allProducts
+                    .filter(p => {
+                        // Exclude current product and already selected similar products
+                        return p.id !== currentProductId && 
+                               !similarProducts.find(sp => sp.id === p.id);
+                    })
+                    .slice(0, remainingNeeded);
+                similarProducts = [...similarProducts, ...randomProducts];
+            }
+
+            // Limit to 6 products max
+            similarProducts = similarProducts.slice(0, 5);
+
+            console.log('Similar products found:', similarProducts.length);
+
+            const similarContainer = document.getElementById('similarProducts');
+            if (!similarContainer) {
+                console.error('Similar products container not found!');
+                return;
+            }
+
+            if (similarProducts.length > 0) {
+                similarContainer.innerHTML = similarProducts.map(product => `
+                    <div class="similar-product-card">
+                        <a href="Product-details.html?id=${product.id}">
+                            <img src="${product.image}" alt="${product.name}">
+                        </a>
+                        <h4>${product.name}</h4>
+                        <p class="price">$${product.price.toFixed(2)}</p>
+                        <button class="btn btn-small" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image}')">
+                            Add to Cart
+                        </button>
+                    </div>
+                `).join('');
+            } else {
+                similarContainer.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">No similar products found.</p>';
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadProductDetail();
+                updateCartCount();
+            } catch (error) {
+                console.error('Error loading product details:', error);
+                // Fallback: show all products except current
+                const urlParams = new URLSearchParams(window.location.search);
+                const productId = parseInt(urlParams.get('id')) || 1;
+                const fallbackProducts = allProducts.filter(p => p.id !== productId).slice(0, 5);
+                const similarContainer = document.getElementById('similarProducts');
+                if (similarContainer && fallbackProducts.length > 0) {
+                    similarContainer.innerHTML = fallbackProducts.map(product => `
+                        <div class="similar-product-card">
+                            <a href="Product-detail.html?id=${product.id}">
+                                <img src="${product.image}" alt="${product.name}">
+                            </a>
+                            <h4>${product.name}</h4>
+                            <p class="price">$${product.price.toFixed(2)}</p>
+                            <button class="btn btn-small" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image}')">
+                                Add to Cart
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
